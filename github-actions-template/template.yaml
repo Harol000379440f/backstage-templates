@@ -1,0 +1,7 @@
+# Dentro de template.yaml
+steps:
+  - id: fetch-base
+    name: Recuperar esqueleto de CI
+    action: fetch:plain
+    input:
+      url: ../skeleton # Ruta relativa desde template.yaml hacia la carpeta skeleton

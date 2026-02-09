@@ -1,0 +1,14 @@
+name: CI Generado por Backstage
+on: [push]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout del código
+        uses: actions/checkout@v4
+
+      - name: Ejecutar saludo de prueba
+        run: |
+          echo "Hola! Este pipeline fue creado automáticamente por un Template de Backstage."
+          echo "El autor es Harol Rueda."
