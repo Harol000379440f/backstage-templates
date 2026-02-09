@@ -1,7 +1,34 @@
-# Dentro de template.yaml
-steps:
-  - id: fetch-base
-    name: Recuperar esqueleto de CI
-    action: fetch:plain
-    input:
-      url: ../skeleton # Ruta relativa desde template.yaml hacia la carpeta skeleton
+apiVersion: scaffolder.backstage.io/v1beta3
+kind: Template
+metadata:
+  name: github-actions-template
+  title: Add GitHub Actions CI/CD
+  description: Añade un pipeline de CI/CD básico.
+spec:
+  owner: user:guest
+  type: service
+  parameters:
+    - title: Configuración del Repositorio
+      required:
+        - repoUrl
+      properties:
+        repoUrl:
+          title: Ubicación del repositorio
+          type: string
+          ui:field: RepoUrlPicker
+          ui:options:
+            allowedHosts:
+              - github.com
+  steps:
+    - id: fetch-base
+      name: Recuperar Esqueleto
+      action: fetch:plain
+      input:
+        url: ../skeleton
+    - id: publish
+      name: Publicar en GitHub
+      action: publish:github
+      input:
+        allowedHosts: ['github.com']
+        description: 'CI/CD añadido por Backstage'
+        repoUrl: ${{ parameters.repoUrl }}
