@@ -29,6 +29,6 @@ spec:
       name: Publicar en GitHub
       action: publish:github
       input:
-        allowedHosts: ['github.com']
+        # ✅ 'allowedHosts' eliminado de aquí para evitar el error de "additional property"
         description: 'CI/CD añadido por Backstage'
         repoUrl: ${{ parameters.repoUrl }}
